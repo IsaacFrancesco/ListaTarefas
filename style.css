@@ -1,0 +1,221 @@
+:root {
+    --azul-profundo: #0b1e3d;
+    --verde-floresta: #0f5c3a;
+    --verde-agua: #1d9a8b;
+    --verde-lima: #b8e63d;
+    --verde-lima-hover: #a1cf29;
+    --fundo-cartao: #ffffff;
+    --texto-escuro: #162436;
+    --texto-suave: #5a6b7c;
+    --vermelho-excluir: #d94343;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--verde-floresta) 55%, var(--verde-agua) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 16px;
+    color: var(--texto-escuro);
+}
+
+.container {
+    background-color: var(--fundo-cartao);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 14px 35px rgba(11, 30, 61, 0.35);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+    border-bottom: 2px solid #eef2f5;
+    padding-bottom: 16px;
+}
+
+header h1 {
+    color: var(--azul-profundo);
+    font-size: 1.9rem;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+.formulario-tarefa {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--azul-profundo);
+}
+
+.campo input,
+.campo textarea {
+    padding: 12px;
+    border: 2px solid #d8e2e8;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    border-color: var(--verde-agua);
+}
+
+#btn-adicionar {
+    background-color: var(--verde-lima);
+    color: var(--azul-profundo);
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#btn-adicionar:hover {
+    background-color: var(--verde-lima-hover);
+}
+
+#btn-adicionar:active {
+    transform: scale(0.99);
+}
+
+/* Mensagens de interação */
+.mensagem {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mensagem.sucesso {
+    background-color: #e6f7f2;
+    color: var(--verde-floresta);
+    border: 1px solid var(--verde-agua);
+}
+
+.mensagem.erro {
+    background-color: #fdeaea;
+    color: #a82424;
+    border: 1px solid #f5bcbc;
+}
+
+.oculto {
+    display: none;
+}
+
+.area-lista h2 {
+    font-size: 1.2rem;
+    color: var(--azul-profundo);
+    margin-bottom: 14px;
+}
+
+#lista-tarefas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.item-tarefa {
+    background-color: #f7fafc;
+    border-left: 5px solid var(--verde-agua);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+}
+
+.info-tarefa h3 {
+    font-size: 1.05rem;
+    color: var(--azul-profundo);
+    margin-bottom: 4px;
+}
+
+.info-tarefa p {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+
+.item-tarefa.concluida {
+    background-color: #eef7f3;
+    border-left-color: var(--verde-lima);
+    opacity: 0.8;
+}
+
+.item-tarefa.concluida .info-tarefa h3,
+.item-tarefa.concluida .info-tarefa p {
+    text-decoration: line-through;
+    color: var(--texto-suave);
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-concluir,
+.btn-excluir {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-concluir {
+    background-color: var(--verde-agua);
+    color: #ffffff;
+}
+
+.btn-excluir {
+    background-color: var(--vermelho-excluir);
+    color: #ffffff;
+}
+
+.btn-concluir:hover,
+.btn-excluir:hover {
+    opacity: 0.85;
+}
+
+.lista-vazia {
+    text-align: center;
+    color: var(--texto-suave);
+    font-style: italic;
+    padding: 20px 0;
+}
